@@ -41,7 +41,7 @@
             </ul>
           </div>
           
-          <input id="search-input" type="text" placeholder="Search..." autocomplete="off" />
+          <input id="search-input" type="text" placeholder="" autocomplete="off" />
           <button id="search-btn">→</button>
         </div>
       </div>
@@ -58,14 +58,15 @@
           <h2>设置</h2>
         </div>
         <ul class="sidebar-menu">
-          <li class="menu-item active" data-tab="tab-layout">图标布局</li>
+          <li class="menu-item active" data-tab="tab-layout">界面风格</li>
+          <li class="menu-item" data-tab="tab-search">搜索引擎</li>
           <li class="menu-item" data-tab="tab-wallpaper">壁纸库</li>
           <li class="menu-item" data-tab="tab-bookmarks">书签管理</li>
           <li class="menu-item" data-tab="tab-data">数据备份</li>
           <li class="menu-item" data-tab="tab-import">从 Edge 导入</li>
         </ul>
         <div class="sidebar-footer">
-          <button id="close-settings-btn">关闭</button>
+          <button id="close-settings-btn">关闭 (Esc)</button>
         </div>
       </div>
 
@@ -73,8 +74,13 @@
         
         <div id="tab-layout" class="tab-content active">
           <div class="setting-section">
-            <h3>图标布局 (Speed Dial)</h3>
-            <p class="sub-text">调整主页书签的图标大小和间距。</p>
+            <h3>界面风格</h3>
+            <div class="slider-row">
+                <label>主题强调色</label>
+                <input type="color" id="setting-theme-color" value="#a8c0ff" style="width: 50px; height: 30px; padding: 0; border: none; background: none; cursor: pointer;">
+            </div>
+            
+            <h3 style="margin-top: 20px;">图标布局 (Speed Dial)</h3>
             <div class="slider-row">
               <label>图标大小: <span id="val-icon-size">48px</span></label>
               <input type="range" id="setting-icon-size" min="32" max="128" step="4" value="48">
@@ -86,6 +92,24 @@
             <div class="slider-row">
               <label>上下间距: <span id="val-gap-y">24px</span></label>
               <input type="range" id="setting-gap-y" min="8" max="100" step="4" value="24">
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-search" class="tab-content">
+          <div class="setting-section">
+            <h3>搜索引擎管理</h3>
+            <p class="sub-text">设置默认搜索引擎，或添加自定义引擎。</p>
+            
+            <div id="settings-engine-list" class="engine-list-container"></div>
+
+            <div class="bookmark-add-area" style="margin-top: 15px;">
+              <div class="bookmark-text-inputs">
+                 <input id="engine-name-input" type="text" placeholder="名称 (如 DuckDuckGo)" />
+                 <input id="engine-url-input" type="text" placeholder="搜索网址 (如 https://duckduckgo.com/?q=)" />
+                 <p style="font-size:11px; color:#666; margin:0;">* 提示: 网址末尾通常需要包含 ?q= 或 ?wd=</p>
+                 <button id="add-engine-btn" class="secondary-btn" style="width:100%; margin-top:5px; background:var(--accent-color); color:#000; border:none;">+ 添加搜索引擎</button>
+              </div>
             </div>
           </div>
         </div>

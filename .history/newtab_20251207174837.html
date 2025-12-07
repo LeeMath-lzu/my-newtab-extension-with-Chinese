@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>New Tab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@200;300;400&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="newtab.css" />
+</head>
+<body>
+  <div id="bg-back" class="bg-layer"></div>
+  <div id="bg-front" class="bg-layer"></div>
+  
+  <div class="noise-overlay"></div>
+
+  <div class="container">
+    <div class="top-bar-left">
+      <div class="weather-wrapper">
+        <div id="weather" class="weather-widget">正在获取...</div>
+        <div id="weather-popup" class="weather-popup">
+          <div class="forecast-list" id="forecast-list"></div>
+        </div>
+      </div>
+      <button id="open-options">⚙ 设置</button>
+    </div>
+
+    <div class="center-stage">
+      <div id="clock">00:00</div>
+      <div id="date-display"></div>
+      <div id="greeting"></div>
+      
+      <div class="search-box-wrapper">
+        <div class="search-box">
+          <div class="search-engine-wrapper">
+            <img id="search-engine-icon" src="" alt="icon" />
+            <ul id="search-engine-list" class="engine-dropdown-menu" style="display: none;">
+            </ul>
+          </div>
+          
+          <input id="search-input" type="text" placeholder="Search... (/ to focus)" autocomplete="off" />
+          <button id="search-btn">→</button>
+        </div>
+      </div>
+
+      <div id="speed-dial"></div>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content-layout">
+      
+      <div class="settings-sidebar">
+        <div class="sidebar-header">
+          <h2>设置</h2>
+        </div>
+        <ul class="sidebar-menu">
+          <li class="menu-item active" data-tab="tab-layout">个性化</li>
+          <li class="menu-item" data-tab="tab-wallpaper">壁纸库</li>
+          <li class="menu-item" data-tab="tab-bookmarks">书签管理</li>
+          <li class="menu-item" data-tab="tab-data">数据备份</li>
+          <li class="menu-item" data-tab="tab-import">从 Edge 导入</li>
+        </ul>
+        <div class="sidebar-footer">
+          <button id="close-settings-btn">关闭 (Esc)</button>
+        </div>
+      </div>
+
+      <div class="settings-main">
+        
+        <div id="tab-layout" class="tab-content active">
+          <div class="setting-section">
+            <h3>界面风格</h3>
+            <div class="slider-row">
+                <label>主题强调色</label>
+                <input type="color" id="setting-theme-color" value="#a8c0ff" style="width: 50px; height: 30px; padding: 0; border: none; background: none; cursor: pointer;">
+            </div>
+            
+            <h3 style="margin-top: 20px;">图标布局 (Speed Dial)</h3>
+            <div class="slider-row">
+              <label>图标大小: <span id="val-icon-size">48px</span></label>
+              <input type="range" id="setting-icon-size" min="32" max="128" step="4" value="48">
+            </div>
+            <div class="slider-row">
+              <label>左右间距: <span id="val-gap-x">24px</span></label>
+              <input type="range" id="setting-gap-x" min="8" max="100" step="4" value="24">
+            </div>
+            <div class="slider-row">
+              <label>上下间距: <span id="val-gap-y">24px</span></label>
+              <input type="range" id="setting-gap-y" min="8" max="100" step="4" value="24">
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-wallpaper" class="tab-content">
+          <div class="setting-section">
+            <h3>壁纸库 (随机轮替)</h3>
+            <p class="sub-text">点击图片可选中/取消选中。只有被选中的壁纸会参与轮播。</p>
+            <div class="file-input-wrapper">
+              <label for="wallpaper-input" class="custom-file-upload">+ 添加新壁纸</label>
+              <input type="file" id="wallpaper-input" accept="image/*" />
+            </div>
+            <div id="wallpaper-gallery" class="wallpaper-grid"></div>
+          </div>
+        </div>
+
+        <div id="tab-bookmarks" class="tab-content">
+          <div class="setting-section">
+            <h3>书签列表管理</h3>
+            <div id="settings-bookmarks-list"></div>
+            <div class="bookmark-add-area">
+              <div class="bookmark-icon-wrapper">
+                 <input type="file" id="bookmark-icon-file" accept="image/*" style="display:none" />
+                 <label for="bookmark-icon-file" class="icon-upload-box" id="icon-upload-label">
+                   <img id="upload-preview" src="" style="display:none;" />
+                   <div id="upload-placeholder-content">
+                     <span style="font-size:24px;color:#555;line-height:1;margin-bottom:4px;">+</span>
+                     <span style="font-size:10px;color:#666;">点击上传</span>
+                   </div>
+                 </label>
+                 <div class="icon-actions">
+                   <button id="icon-clear-btn" title="清除图片" style="display:none;">×</button>
+                   <button id="icon-paste-btn" title="粘贴剪贴板图片">📋</button>
+                 </div>
+              </div>
+              <div class="bookmark-text-inputs">
+                 <input id="bookmark-title-input" type="text" placeholder="标题 (如 Bilibili)" />
+                 <input id="bookmark-url-input" type="text" placeholder="网址 (如 bilibili.com)" />
+                 <div class="action-buttons-row">
+                   <button id="cancel-edit-btn" style="display:none;">取消</button>
+                   <button id="add-bookmark-btn">添加书签</button>
+                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-data" class="tab-content">
+          <div class="setting-section">
+            <h3>数据备份与恢复</h3>
+            <div class="backup-actions">
+              <button id="export-btn" class="secondary-btn">📤 导出配置</button>
+              <button id="import-btn-trigger" class="secondary-btn">📥 导入配置</button>
+              <input type="file" id="import-file-input" accept=".json" style="display: none;" />
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-import" class="tab-content">
+          <div class="setting-section">
+            <h3>从 Edge 导入</h3>
+            <button id="toggle-edge-bookmarks" class="secondary-btn">展开 Edge 书签树</button>
+            <div id="edge-bookmarks-container" style="display: none;"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="newtab.js"></script>
+</body>
+</html>
